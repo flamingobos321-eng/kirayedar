@@ -1,0 +1,35 @@
+{
+  "appName": "My Kirayedar",
+  "locale": "en-IN",
+  "version": "1.0.0",
+  "status": "Draft metadata; not submission or launch approval",
+  "apple": {
+    "subtitle": "Tenant and rent management",
+    "keywords": "tenant,rent,landlord,rental,property,lease,deposit,expenses,kirayedar",
+    "suggestedPrimaryCategory": "Productivity",
+    "promotionalText": "Keep tenant details, rent records, deposits and tenancy documents organised in one place.",
+    "description": "Manage your rental records with My Kirayedar, a tenant-management app for landlords in India.\n\nTENANT AND PROPERTY RECORDS\nOrganise tenant details and property records. Keep move-in dates, rental agreement dates, agreed rent and recorded security deposits together.\n\nRENT AND EXPENSE TRACKING\nRecord rent payments manually, review payment history and keep track of rental expenses.\n\nREMINDERS\nView rent dues and lease reminders. Enable device notifications where supported and permitted, or share a reminder yourself.\n\nTENANCY DOCUMENTS\nManage rental agreements and identity documents you are authorised to collect. Upload only documents genuinely needed for the tenancy, with appropriate notice and a lawful basis.\n\nREPORTS\nReview rental income and expense summaries and export available reports as CSV files.\n\nFree to start with one tenant. Feature availability and tenant limits depend on the selected plan.\n\nMy Kirayedar helps you maintain rental records. It does not automatically collect rent, verify tenant identities, or provide legal or tax advice."
+  },
+  "google": {
+    "shortDescription": "Manage tenants, rent records, deposits, documents and rental expenses.",
+    "suggestedCategory": "Productivity",
+    "fullDescription": "Manage your rental records with My Kirayedar, a tenant-management app for landlords in India.\n\nTENANT AND PROPERTY RECORDS\nOrganise tenant details and property records. Keep move-in dates, rental agreement dates, agreed rent and recorded security deposits together.\n\nRENT AND EXPENSE TRACKING\nRecord rent payments manually, review payment history and keep track of rental expenses.\n\nREMINDERS\nView rent dues and lease reminders. Enable device notifications where supported and permitted, or share a reminder yourself.\n\nTENANCY DOCUMENTS\nManage rental agreements and identity documents you are authorised to collect. Upload only documents genuinely needed for the tenancy, with appropriate notice and a lawful basis.\n\nREPORTS\nReview rental income and expense summaries and export available reports as CSV files.\n\nFree to start with one tenant. Feature availability and tenant limits depend on the selected plan.\n\nMy Kirayedar helps you maintain rental records. It does not automatically collect rent, verify tenant identities, or provide legal or tax advice."
+  },
+  "production": {
+    "website": "https://my-kiraydar.replit.app",
+    "privacyCandidate": "https://my-kiraydar.replit.app/api/privacy/information",
+    "accountDeletionCandidate": "https://my-kiraydar.replit.app/api/account-deletion",
+    "policyUrlsReadyForSubmission": false,
+    "policyUrlWarning": "These API routes are recovery-restricted. Do not submit these URLs until publicly accessible, legally approved and verified.",
+    "supportEmailCandidate": "support@mykiraydar.com",
+    "supportEmailVerified": false,
+    "iosBundleIdentifier": null,
+    "androidPackageName": null
+  },
+  "pricingReferenceOnly": [
+    { "plan": "Free", "monthlyINR": 0, "tenantLimit": 1 },
+    { "plan": "Basic", "monthlyPerTenantINR": 10, "annualPerTenantINR": 120, "storeCapacityProductsApproved": false },
+    { "plan": "Plus", "monthlyINR": 99, "annualINR": 999, "tenantLimit": 10 },
+    { "plan": "Portfolio", "monthlyINR": 249, "annualINR": 2499, "tenantLimit": 30 }
+  ]
+}

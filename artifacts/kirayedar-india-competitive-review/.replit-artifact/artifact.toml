@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/kirayedar-india-competitive-review/"
+title = "My Kirayedar: India Market Review"
+description = "A source-cited competitive analysis and feature-priority report for My Kirayedar, an India-focused landlord notebook. Includes a matching PDF download and web preview."
+version = "1.0.0"
+id = "artifacts/kirayedar-india-competitive-review"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/kirayedar-india-competitive-review/" ]
+localPort = 24442
+
+[services.development]
+run = "pnpm --filter @workspace/kirayedar-india-competitive-review run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kirayedar-india-competitive-review", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kirayedar-india-competitive-review/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24442"
+BASE_PATH = "/kirayedar-india-competitive-review/"

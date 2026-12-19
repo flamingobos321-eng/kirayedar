@@ -1,0 +1,1346 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: account
+    description: Landlord account and tenant management
+  - name: plans
+    description: Subscription plan information
+  - name: admin
+    description: App-owner client and package controls
+paths:
+  /reviewer-pilot:
+    get:
+      operationId: getReviewerPilotStatus
+      description: Development only; not mounted in published deployments.
+      responses:
+        "200":
+          description: Development reviewer pilot availability
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewerPilotStatus"
+        "404":
+          description: Pilot unavailable
+  /reviewer-pilot/ticket:
+    post:
+      operationId: createReviewerPilotTicket
+      description: Development only. Verifies the configured synthetic reviewer's real Clerk password.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewerPilotCredentials"
+      responses:
+        "200":
+          description: Private single-use Clerk ticket; never persist or log
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewerPilotTicket"
+        "400":
+          description: Invalid input
+        "401":
+          description: Invalid credentials
+        "404":
+          description: Pilot unavailable
+        "429":
+          description: Too many attempts
+        "503":
+          description: Reviewer unavailable or authentication provider failure
+  /account/deletion/tenancies:
+    get:
+      operationId: getDeletionTenancies
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Tenancies requiring review; unknown move-out is active
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletionTenancies"
+  /account/deletion/export:
+    post:
+      operationId: exportDeletionRecords
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeletionExportInput"
+      responses:
+        "200":
+          description: Private streamed tar.gz export; no permanent download link
+          content:
+            application/gzip:
+              schema: { type: string, format: binary }
+        "409":
+          description: Submit a review request first; export prohibited while held or processing
+  /privacy:
+    get:
+      operationId: getPrivacyInformation
+      responses:
+        "200":
+          description: Owner-approved privacy and deletion information
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivacyInformation"
+  /account/deletion:
+    get:
+      operationId: getDeletionRequest
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Current account request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletionState"
+    post:
+      operationId: requestAccountDeletion
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeletionConfirmation"
+      responses:
+        "200":
+          description: Persisted deletion request; not confirmation of erasure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletionState"
+  /admin/deletions:
+    get:
+      operationId: listDeletionRequests
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Privacy administrator queue
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requests]
+                properties:
+                  requests:
+                    type: array
+                    items: { $ref: "#/components/schemas/DeletionRequest" }
+  /admin/deletions/financial-policy:
+    get:
+      operationId: getFinancialRetentionPolicy
+      responses:
+        "200":
+          description: Disabled financial configuration and exact approval gaps
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FinancialRetentionStatus" }
+        "403": { description: App owner only }
+  /admin/deletions/financial-audit:
+    get:
+      operationId: getFinancialRetentionAudit
+      responses:
+        "200":
+          description: Most recent 50 append-only review events
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [events]
+                properties:
+                  events:
+                    type: array
+                    items: { $ref: "#/components/schemas/RetentionAuditEvent" }
+        "403": { description: App owner only }
+  /admin/deletions/{id}:
+    post:
+      operationId: processDeletionRequest
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeletionReview"
+      responses:
+        "200":
+          description: Request updated; external failures remain retryable
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeletionRequest" }
+  /admin/support:
+    get:
+      operationId: listSupportRequests
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Owner support queue, priority first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportQueue"
+  /admin/support/{id}:
+    patch:
+      operationId: updateSupportRequest
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupportUpdate"
+      responses:
+        "204": { description: Updated }
+  /management:
+    get:
+      operationId: getManagement
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Landlord workspace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagementWorkspace"
+  /management/{kind}:
+    post:
+      operationId: saveManagementRecord
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: kind
+          required: true
+          schema: { type: string, enum: [properties, payments, expenses, support] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ManagementInput"
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagementRecord"
+  /management/{kind}/{id}:
+    delete:
+      operationId: deleteManagementRecord
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: kind
+          required: true
+          schema: { type: string, enum: [properties, payments, expenses] }
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204": { description: Deleted }
+  /documents/upload:
+    post:
+      operationId: uploadTenantDocument
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentUploadInput"
+      responses:
+        "200":
+          description: Private direct-upload URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentUpload"
+  /documents/{id}:
+    get:
+      operationId: getTenantDocument
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Short-lived authorized download URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentDownload"
+  /documents/{id}/consent:
+    post:
+      operationId: attestDocumentConsent
+      tags: [Privacy]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentConsentInput"
+      responses:
+        "200":
+          description: Landlord-reported consent evidence recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivacyDocument"
+  /documents/{id}/withdraw:
+    post:
+      operationId: withdrawDocumentConsent
+      tags: [Privacy]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Consent withdrawn and restricted review requested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantPrivacyCase"
+  /tenants/{id}/privacy:
+    get:
+      operationId: getTenantPrivacy
+      tags: [Privacy]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Owned document consent and deletion reviews
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, cases, supportEmail]
+                properties:
+                  documents:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PrivacyDocument"
+                  cases:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TenantPrivacyCase"
+                  supportEmail:
+                    type: string
+  /admin/tenant-privacy:
+    get:
+      operationId: listTenantPrivacyCases
+      tags: [Privacy]
+      responses:
+        "200":
+          description: Owner-only document and tenant reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TenantPrivacyCase"
+  /admin/tenant-privacy/scan:
+    post:
+      operationId: scanDocumentReviews
+      tags: [Privacy]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentReviewScanInput"
+      responses:
+        "200":
+          description: Bounded manual review scan; never erases
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [queued]
+                properties:
+                  queued:
+                    type: integer
+                  nextCursor:
+                    type: string
+                    nullable: true
+  /admin/tenant-privacy/{id}/review:
+    post:
+      operationId: reviewTenantPrivacyCase
+      tags: [Privacy]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantPrivacyReviewInput"
+      responses:
+        "200":
+          description: Reviewed state; processing must drain links before retry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantPrivacyCase"
+  /admin/tenant-privacy/{id}/documents/{documentId}:
+    get:
+      operationId: getReviewedTenantDocument
+      tags: [Privacy]
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: documentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Logged, purpose-limited owner review URL
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url]
+                properties:
+                  url:
+                    type: string
+  /startupz:
+    get:
+      operationId: processLiveness
+      tags: [health]
+      summary: Process liveness only
+      description: >
+        Deployment startup probe. Always available when the HTTP process is
+        running, including recovery restriction. Does not establish database
+        connectivity, customer readiness or permission to open recovery.
+      security: []
+      responses:
+        "200":
+          description: HTTP process alive, not customer readiness
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [alive]
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /plans:
+    get:
+      operationId: listPlans
+      tags: [plans]
+      summary: List available tenant plans
+      responses:
+        "200":
+          description: Available plans
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanListResponse"
+  /account/profile:
+    get:
+      operationId: getAccountProfile
+      tags: [account]
+      summary: Get the signed-in client profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Client account profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientAccount"
+        "401":
+          description: Authentication required
+  /tenants:
+    get:
+      operationId: listTenants
+      tags: [account]
+      summary: List tenants belonging to the signed-in client
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Client tenant records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantListResponse"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createTenant
+      tags: [account]
+      summary: Add a tenant to the signed-in client account
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantInput"
+      responses:
+        "201":
+          description: Tenant created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "400":
+          description: Invalid tenant details
+        "403":
+          description: Tenant limit reached
+  /tenants/{id}:
+    patch:
+      operationId: updateTenant
+      tags: [account]
+      summary: Update a tenant in the signed-in client account
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantInput"
+      responses:
+        "200":
+          description: Tenant updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "404":
+          description: Tenant not found for this client
+    delete:
+      operationId: deleteTenant
+      tags: [account]
+      summary: Delete a tenant from the signed-in client account
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Tenant deletion review requested; records are not yet erased
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantPrivacyCase"
+        "404":
+          description: Tenant not found for this client
+  /admin/clients:
+    get:
+      operationId: listClients
+      tags: [admin]
+      summary: List client accounts for the app owner
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Client accounts and tenant counts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientListResponse"
+        "403":
+          description: App-owner access required
+  /admin/clients/{id}:
+    patch:
+      operationId: updateClientPackage
+      tags: [admin]
+      summary: Assign a package or account status to a client
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientPackageUpdate"
+      responses:
+        "200":
+          description: Client account updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientAccount"
+        "403":
+          description: App-owner access required
+        "404":
+          description: Client not found
+        "409":
+          description: The requested package is smaller than the client tenant count
+  /admin/plans/{id}:
+    patch:
+      operationId: updatePlan
+      tags: [admin]
+      summary: Update a package name, limit, price or availability
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/PlanId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanUpdate"
+      responses:
+        "200":
+          description: Package updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plan"
+        "403":
+          description: App-owner access required
+        "404":
+          description: Package not found
+  /billing:
+    get:
+      operationId: getBilling
+      tags: [account]
+      summary: Read stored billing history without contacting a payment provider
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Stored billing history; purchases disabled and external links omitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Billing"
+        "401":
+          description: Authentication required
+        "503":
+          description: Stored billing history unavailable
+components:
+  parameters:
+    TenantId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ReviewerPilotStatus:
+      type: object
+      required: [available]
+      properties:
+        available: { type: boolean }
+    ReviewerPilotCredentials:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username: { type: string, minLength: 3, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 128 }
+    ReviewerPilotTicket:
+      type: object
+      required: [ticket, expiresInSeconds]
+      properties:
+        ticket: { type: string, minLength: 1 }
+        expiresInSeconds: { type: integer, enum: [60] }
+    DeletionConfirmation:
+      type: object
+      required: [confirmation]
+      properties:
+        confirmation: { type: string, enum: [DELETE MY ACCOUNT] }
+        activeTenanciesAcknowledged: { type: boolean, default: false }
+    DeletionExportInput:
+      type: object
+      required: [confirmation]
+      properties:
+        confirmation: { type: string, enum: [EXPORT PRIVATE DATA] }
+        tenantId: { type: string, format: uuid }
+    DeletionTenancies:
+      type: object
+      required: [tenants, activeCount]
+      properties:
+        activeCount: { type: integer }
+        tenants:
+          type: array
+          items:
+            type: object
+            required: [id, name, active, documentCount]
+            properties:
+              id: { type: string }
+              name: { type: string }
+              active: { type: boolean }
+              documentCount: { type: integer }
+    DeletionReview:
+      type: object
+      required: [decision, confirmation]
+      properties:
+        decision: { type: string, enum: [legal_hold, release_hold, no_retention_required, financial_review] }
+        confirmation: { type: string, enum: [REVIEWED] }
+        reason: { type: string, minLength: 20, maxLength: 1000 }
+        holdScope: { type: string, minLength: 20, maxLength: 1000 }
+        holdReleaseCriteria: { type: string, minLength: 20, maxLength: 1000 }
+        reviewAt: { type: string, format: date-time }
+        tenancyResolution: { type: string, minLength: 20, maxLength: 1000 }
+    PrivacyInformation:
+      type: object
+      required: [support, sections]
+      properties:
+        support: { type: string }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [title, body]
+            properties:
+              title: { type: string }
+              body: { type: string }
+    DeletionRequest:
+      type: object
+      required: [id, status, createdAt]
+      properties:
+        id: { type: string }
+        accountId: { type: [string, "null"] }
+        status: { type: string, enum: [requested, financial_review, hold, processing, completed] }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, "null"], format: date-time }
+        holdReason: { type: [string, "null"] }
+        holdScope: { type: [string, "null"] }
+        holdReleaseCriteria: { type: [string, "null"] }
+        holdAdminId: { type: [string, "null"] }
+        holdReviewAt: { type: [string, "null"], format: date-time }
+        accessClosedAt: { type: [string, "null"], format: date-time }
+        financialReviewAt: { type: [string, "null"], format: date-time }
+        financialReviewAdminId: { type: [string, "null"] }
+        financialReviewReason: { type: [string, "null"] }
+        tenancyResolution: { type: [string, "null"] }
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeletionEvent"
+    FinancialRetentionStatus:
+      type: object
+      required: [version, automaticDeletionEnabled, selectiveArchiveEnabled, afterClosureAccess, approved, launchBlockers, rules]
+      properties:
+        version: { type: string }
+        automaticDeletionEnabled: { type: boolean }
+        selectiveArchiveEnabled: { type: boolean }
+        afterClosureAccess: { type: string }
+        approved: { type: boolean }
+        launchBlockers: { type: array, items: { type: string } }
+        rules:
+          type: array
+          items:
+            type: object
+            required: [category, label, ready, gaps, requiredFields, legalBasis]
+            properties:
+              category: { type: string }
+              label: { type: string }
+              ready: { type: boolean }
+              gaps: { type: array, items: { type: string } }
+              requiredFields: { type: array, items: { type: string } }
+              legalBasis: { type: [string, "null"] }
+    RetentionAuditEvent:
+      type: object
+      required: [id, at, action, actorId, requestId, financialContext, categoryCounts]
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        action: { type: string }
+        actorId: { type: string }
+        requestId: { type: [string, "null"] }
+        financialContext: { type: boolean }
+        categoryCounts: { type: object, additionalProperties: { type: number } }
+    DeletionEvent:
+      type: object
+      required: [at, actorId, action, note]
+      properties:
+        at: { type: string }
+        actorId: { type: string }
+        action: { type: string }
+        note: { type: string }
+    DeletionState:
+      type: object
+      required: [request, message]
+      properties:
+        request:
+          anyOf:
+            - { $ref: "#/components/schemas/DeletionRequest" }
+            - { type: "null" }
+        message: { type: string }
+    PlanId:
+      type: string
+      enum: [free, basic, plus, portfolio, five, twenty]
+    AccountRole:
+      type: string
+      enum: [owner, landlord]
+    SubscriptionStatus:
+      type: string
+      enum: [active, paused]
+    DocumentKind:
+      type: string
+      enum:
+        - Agreement copy
+        - PAN card
+        - Aadhaar card
+        - Driving licence
+        - College / School ID
+    TenantDocument:
+      type: object
+      properties:
+        kind:
+          $ref: "#/components/schemas/DocumentKind"
+        name:
+          type: string
+        documentId:
+          type: string
+          format: uuid
+      required: [kind, name]
+    DocumentConsentInput:
+      type: object
+      required: [informed, necessary, alternativesExplained, method]
+      properties:
+        informed:
+          type: boolean
+          enum: [true]
+        necessary:
+          type: boolean
+          enum: [true]
+        alternativesExplained:
+          type: boolean
+          enum: [true]
+        method:
+          type: string
+          enum: [written_confirmation, verbal_confirmation, digital_confirmation]
+        validUntil:
+          type: string
+          maxLength: 10
+    TenantPrivacyReviewInput:
+      type: object
+      required: [decision, reason]
+      properties:
+        decision:
+          type: string
+          enum: [approve_erasure, hold, release_hold, record_review_purpose, close_review]
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 500
+        legalBasis:
+          type: string
+          minLength: 10
+          maxLength: 500
+        reviewAt:
+          type: string
+          format: date-time
+        releaseDecision:
+          type: string
+          minLength: 10
+          maxLength: 500
+        tenancyResolution:
+          type: string
+          minLength: 10
+          maxLength: 500
+    DocumentReviewScanInput:
+      type: object
+      properties:
+        after:
+          type: string
+          format: uuid
+    PrivacyDocument:
+      type: object
+      required: [id, kind, consentStatus, recordedAt, method, validUntil, reviewDue]
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+        consentStatus:
+          type: string
+          enum: [unrecorded, granted, withdrawn]
+        recordedAt:
+          type: string
+          nullable: true
+        method:
+          type: string
+          nullable: true
+        validUntil:
+          type: string
+          nullable: true
+        reviewDue:
+          type: boolean
+    TenantPrivacyCase:
+      type: object
+      required: [id, scope, status, reasonCode, tenantId, documentId, requestedAt, processingAt, completedAt, reviewAt, documents]
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+          enum: [tenant, document]
+        status:
+          type: string
+          enum: [requested, hold, processing, completed]
+        reasonCode:
+          type: string
+        tenantId:
+          type: string
+          nullable: true
+        documentId:
+          type: string
+          nullable: true
+        requestedAt:
+          type: string
+        processingAt:
+          type: string
+          nullable: true
+        completedAt:
+          type: string
+          nullable: true
+        reviewAt:
+          type: string
+          nullable: true
+        reason:
+          type: string
+          nullable: true
+        legalBasis:
+          type: string
+          nullable: true
+        releaseDecision:
+          type: string
+          nullable: true
+        reviewPurpose:
+          type: string
+          nullable: true
+        tenancyResolution:
+          type: string
+          nullable: true
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrivacyDocument"
+    Plan:
+      type: object
+      properties:
+        id:
+          $ref: "#/components/schemas/PlanId"
+        name:
+          type: string
+        maxTenants:
+          type: integer
+          minimum: 1
+        monthlyPriceRupees:
+          type: integer
+          minimum: 0
+        active:
+          type: boolean
+        annualPriceRupees:
+          type: integer
+        perTenant:
+          type: boolean
+        features:
+          type: array
+          items: { type: string }
+        legacy:
+          type: boolean
+        checkoutAvailable:
+          type: boolean
+      required: [id, name, maxTenants, monthlyPriceRupees, active]
+    PlanListResponse:
+      type: object
+      properties:
+        plans:
+          type: array
+          items:
+            $ref: "#/components/schemas/Plan"
+      required: [plans]
+    ClientAccount:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        role:
+          $ref: "#/components/schemas/AccountRole"
+        planId:
+          $ref: "#/components/schemas/PlanId"
+        tenantAllowance:
+          type: integer
+          minimum: 1
+        subscriptionStatus:
+          $ref: "#/components/schemas/SubscriptionStatus"
+        billingStatus:
+          type: string
+        billingManaged:
+          type: boolean
+        billingRenewsAt:
+          type: [string, "null"]
+          format: date-time
+        tenantCount:
+          type: integer
+          minimum: 0
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, email, name, role, planId, subscriptionStatus, tenantCount, createdAt]
+    ClientListResponse:
+      type: object
+      properties:
+        clients:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientAccount"
+      required: [clients]
+    ClientPackageUpdate:
+      type: object
+      properties:
+        planId:
+          $ref: "#/components/schemas/PlanId"
+        subscriptionStatus:
+          $ref: "#/components/schemas/SubscriptionStatus"
+        tenantAllowance:
+          type: integer
+          minimum: 1
+          maximum: 1000
+      required: [planId, subscriptionStatus]
+    PlanUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        maxTenants:
+          type: integer
+          minimum: 1
+        monthlyPriceRupees:
+          type: integer
+          minimum: 0
+        active:
+          type: boolean
+      required: [name, maxTenants, monthlyPriceRupees, active]
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+        moveInDate:
+          type: string
+        moveOutDate:
+          type: string
+          default: ""
+        agreementDate:
+          type: string
+        leaseEndDate:
+          type: string
+        propertyId:
+          type: [string, "null"]
+        rentDueDay:
+          type: integer
+        rent:
+          type: integer
+          minimum: 1
+        deposit:
+          type: integer
+          minimum: 0
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/TenantDocument"
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, phone, moveInDate, agreementDate, rent, deposit, documents, createdAt]
+    TenantInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+        moveInDate:
+          type: string
+        moveOutDate:
+          type: string
+          default: ""
+        agreementDate:
+          type: string
+        leaseEndDate:
+          type: string
+          default: ""
+        propertyId:
+          type: [string, "null"]
+        rentDueDay:
+          type: integer
+          minimum: 1
+          maximum: 28
+          default: 1
+        rent:
+          type: integer
+          minimum: 1
+        deposit:
+          type: integer
+          minimum: 0
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/TenantDocument"
+      required: [name, phone, moveInDate, agreementDate, rent, deposit, documents]
+    TenantListResponse:
+      type: object
+      properties:
+        tenants:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tenant"
+      required: [tenants]
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ManagementRecord:
+      type: object
+      properties:
+        id: { type: string }
+        kind: { type: string }
+        name: { type: string }
+        address: { type: string }
+        tenantId: { type: [string, "null"] }
+        propertyId: { type: [string, "null"] }
+        amount: { type: integer }
+        date: { type: string }
+        month: { type: string }
+        category: { type: string }
+        note: { type: string }
+        status: { type: string }
+      required: [id, kind, name, address, tenantId, propertyId, amount, date, month, category, note, status]
+    SupportQueue:
+      type: object
+      properties:
+        requests:
+          type: array
+          items: { $ref: "#/components/schemas/SupportRequest" }
+      required: [requests]
+    SupportRequest:
+      type: object
+      properties:
+        id: { type: string }
+        email: { type: string }
+        note: { type: string }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+      required: [id, email, note, status, createdAt]
+    SupportUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [open, priority, resolved] }
+      required: [status]
+    ManagementInput:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, maxLength: 200 }
+        address: { type: string, maxLength: 1000 }
+        tenantId: { type: [string, "null"], format: uuid }
+        propertyId: { type: [string, "null"], format: uuid }
+        amount: { type: integer, minimum: 1, maximum: 100000000 }
+        date: { type: string }
+        month: { type: string }
+        category: { type: string, maxLength: 100 }
+        note: { type: string, maxLength: 2000 }
+    RentReminder:
+      type: object
+      properties:
+        tenantId: { type: string }
+        name: { type: string }
+        phone: { type: string }
+        type: { type: string, enum: [due, overdue, lease] }
+        date: { type: string }
+        amount: { type: integer }
+      required: [tenantId, name, phone, type, date, amount]
+    ManagementWorkspace:
+      type: object
+      properties:
+        records:
+          type: array
+          items: { $ref: "#/components/schemas/ManagementRecord" }
+        reminders:
+          type: array
+          items: { $ref: "#/components/schemas/RentReminder" }
+        canExpenses: { type: boolean }
+        canReports: { type: boolean }
+        canDocuments: { type: boolean }
+        multipleProperties: { type: boolean }
+        prioritySupport: { type: boolean }
+      required: [records, reminders, canExpenses, canReports, canDocuments, multipleProperties, prioritySupport]
+    DocumentUploadInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1, maxLength: 200 }
+        contentType: { type: string, enum: [application/pdf, image/jpeg, image/png, image/webp] }
+        size: { type: integer, minimum: 1, maximum: 10485760 }
+        kind:
+          $ref: "#/components/schemas/DocumentKind"
+        consent:
+          $ref: "#/components/schemas/DocumentConsentInput"
+      required: [name, contentType, size, kind, consent]
+    DocumentUpload:
+      type: object
+      properties:
+        documentId: { type: string }
+        uploadUrl: { type: string }
+      required: [documentId, uploadUrl]
+    DocumentDownload:
+      type: object
+      properties:
+        url: { type: string }
+      required: [url]
+    BillingReceipt:
+      type: object
+      properties:
+        id:
+          type: string
+        amount:
+          type: number
+        currency:
+          type: string
+        status:
+          type: string
+        paidAt:
+          type: [string, "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        receiptUrl:
+          type: [string, "null"]
+          format: uri
+        failureMessage:
+          type: [string, "null"]
+      required: [id, amount, currency, status, paidAt, createdAt, receiptUrl, failureMessage]
+    Billing:
+      type: object
+      properties:
+        accessRestricted:
+          type: boolean
+        billingInterval:
+          type: [string, "null"]
+          enum: [monthly, yearly, null]
+        billedAmount:
+          type: [integer, "null"]
+        tenantAllowance:
+          type: [integer, "null"]
+        status:
+          type: string
+          enum: [none, pending, active, past_due, canceling, expired, failed]
+        planId:
+          anyOf:
+            - { $ref: "#/components/schemas/PlanId" }
+            - { type: "null" }
+        periodEnd:
+          type: [string, "null"]
+          format: date-time
+        paidThrough:
+          type: [string, "null"]
+          format: date-time
+        subscriptionOpen:
+          type: boolean
+        cancelAtPeriodEnd:
+          type: boolean
+        manageUrl:
+          type: [string, "null"]
+          format: uri
+        checkoutUrl:
+          type: [string, "null"]
+          format: uri
+        checkoutPlanId:
+          type: [string, "null"]
+        configured:
+          type: boolean
+        receipts:
+          type: array
+          items:
+            $ref: "#/components/schemas/BillingReceipt"
+      required: [status, planId, periodEnd, paidThrough, subscriptionOpen, cancelAtPeriodEnd, manageUrl, checkoutUrl, checkoutPlanId, configured, receipts, billingInterval, billedAmount, tenantAllowance]
+

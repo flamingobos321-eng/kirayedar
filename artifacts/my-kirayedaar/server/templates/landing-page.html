@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APP_NAME_PLACEHOLDER — the rental notebook for Indian landlords</title>
+    <meta name="description" content="My Kirayedar keeps tenant records, rent and deposit tracking, reminders and private documents organised on your phone." />
+    <meta name="theme-color" content="#183B3D" />
+    <meta property="og:title" content="My Kirayedar — the rental notebook for Indian landlords" />
+    <meta property="og:description" content="Tenant and property records, rent and deposit tracking, reminders and private documents. A mobile workspace for Indian landlords." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183B3D'/%3E%3Cpath d='M14 32 32 16l18 16v16H14z' fill='%23F7F5EF'/%3E%3Crect x='27' y='36' width='10' height='12' fill='%23D65D45'/%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --cream: #f7f5ef;
+        --paper: #fbfaf5;
+        --line: #e5e3da;
+        --teal: #183b3d;
+        --teal-2: #24504f;
+        --mint: #e9f0ec;
+        --terra: #d65d45;
+        --terra-deep: #a9432f;
+        --blush: #f7e6dc;
+        --ink-soft: #4d605e;
+        --muted: #6b7774;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --sans: ui-sans-serif, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --r: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: auto; }
+      section, main { scroll-margin-top: 88px; }
+      body {
+        margin: 0; background: var(--cream); color: var(--teal);
+        font-family: var(--sans); line-height: 1.6; font-size: 17px;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+        background-image: radial-gradient(rgba(24,59,61,.07) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      main, header, footer { position: relative; z-index: 1; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; border-radius: 6px; }
+      .skip { position: absolute; left: 12px; top: -60px; background: var(--teal); color: var(--cream); padding: 10px 16px; border-radius: 8px; z-index: 100; text-decoration: none; }
+      .skip:focus { top: 12px; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+      .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--terra-deep); display: inline-flex; gap: 10px; align-items: center; }
+      .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--terra); }
+
+      /* nav */
+      .nav { position: sticky; top: 0; z-index: 50; background: rgba(247,245,239,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+      .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+      .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+      .brand small { font-family: var(--sans); font-size: 12px; color: var(--muted); font-weight: 400; display: block; margin-top: -4px; }
+      .links { display: flex; gap: 26px; align-items: center; list-style: none; margin: 0; padding: 0; }
+      .links a { text-decoration: none; font-size: 15px; color: var(--ink-soft); }
+      .links a:hover { color: var(--terra-deep); }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s ease, background .2s; font-family: var(--sans); }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary, .links a.btn-primary { background: var(--terra-deep); color: #fffaf4; }
+      .btn-primary:hover { background: #8a3728; }
+      .btn-ghost { border-color: var(--teal); color: var(--teal); background: transparent; }
+      .btn-light { background: var(--cream); color: var(--teal); }
+      .menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; color: var(--teal); font: 600 14px var(--sans); cursor: pointer; }
+      @media (max-width: 860px) {
+        .menu-btn { display: inline-flex; }
+        .links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px 22px 18px; }
+        .links.open { display: flex; }
+        .links li a { display: block; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+        .links .btn { margin-top: 12px; justify-content: center; }
+        .no-js .nav .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+        .no-js .menu-btn { display: none; }
+        .no-js .links { display: flex; position: static; padding: 0; flex-direction: row; flex-wrap: wrap; gap: 12px; border: 0; }
+      }
+
+      /* hero */
+      .hero { padding: 72px 0 90px; }
+      .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+      .hero h1 { font-size: clamp(42px, 6.4vw, 78px); margin: 18px 0 22px; }
+      .hero h1 em { font-style: italic; color: var(--terra); }
+      .lede { font-size: 19px; color: var(--ink-soft); max-width: 540px; }
+      .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+      .hindi { font-family: var(--serif); font-size: 15px; color: var(--muted); margin-top: 26px; font-style: italic; }
+
+      /* phone */
+      .phone-stage { position: relative; display: flex; justify-content: center; }
+      .arch { position: absolute; width: 88%; aspect-ratio: 1/1.15; border-radius: 999px 999px 24px 24px; background: var(--teal); bottom: -20px; }
+      .arch::after { content: ""; position: absolute; inset: 14px; border-radius: inherit; border: 1.5px dashed rgba(247,245,239,.25); }
+      .phone { position: relative; width: 290px; background: var(--paper); border-radius: 38px; border: 9px solid #12292b; box-shadow: 0 30px 60px -20px rgba(24,59,61,.45); padding: 18px 16px 22px; font-size: 13px; animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+      .phone .bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+      .phone h4 { font-family: var(--serif); font-size: 20px; margin: 12px 0 2px; }
+      .phone .sub { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+      .summary { background: var(--teal); color: var(--cream); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .summary b { font-family: var(--serif); font-size: 18px; display: block; }
+      .summary span { font-size: 10px; opacity: .75; }
+      .row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+      .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: var(--mint); color: var(--teal); flex-shrink: 0; }
+      .av.t { background: var(--blush); color: var(--terra-deep); }
+      .row .who { flex: 1; line-height: 1.25; }
+      .row .who small { color: var(--muted); font-size: 10px; display: block; }
+      .chip { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--mint); color: var(--teal-2); }
+      .chip.due { background: var(--blush); color: var(--terra-deep); }
+      .float-note { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 12px; box-shadow: 0 12px 30px -14px rgba(24,59,61,.35); animation: rise 1s .4s cubic-bezier(.2,.8,.2,1) both; }
+      .float-note b { display: block; font-size: 13px; }
+      .fn1 { left: -6px; top: 60px; }
+      .fn2 { right: -4px; bottom: 70px; }
+      .fn2::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--terra); border-radius: 50%; margin-right: 6px; }
+      @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+
+      /* toran border motif */
+      .toran { height: 18px; background:
+        radial-gradient(circle at 9px 0, var(--terra) 6px, transparent 6.5px) 0 0/18px 18px repeat-x,
+        linear-gradient(var(--teal), var(--teal)) 0 0/100% 3px no-repeat; opacity: .9; }
+
+      section { padding: 96px 0; }
+      .sec-head { max-width: 680px; margin-bottom: 52px; }
+      .sec-head h2 { font-size: clamp(32px, 4.4vw, 52px); margin: 14px 0 14px; }
+      .sec-head p { color: var(--ink-soft); margin: 0; }
+
+      /* problem ledger */
+      .ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--teal); border-radius: var(--r); overflow: hidden; background: var(--paper); }
+      .ledger > div { padding: 34px; }
+      .ledger .before { border-right: 1.5px solid var(--teal); background: repeating-linear-gradient(var(--paper) 0 31px, #e8e4d6 31px 32px); }
+      .ledger h3 { font-size: 24px; margin-bottom: 14px; }
+      .ledger ul { margin: 0; padding: 0; list-style: none; }
+      .ledger li { padding: 6px 0 6px 28px; position: relative; }
+      .before li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 14px; height: 2px; background: var(--terra); transform: rotate(-12deg); }
+      .after li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 6px; height: 11px; border: solid var(--teal); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+      .before li { color: var(--muted); }
+
+      /* workflows */
+      .flows { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+      .flow { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; position: relative; transition: transform .25s ease; }
+      .flow:hover { transform: translateY(-4px); }
+      .flow:nth-child(1) { grid-column: span 3; }
+      .flow:nth-child(2) { grid-column: span 3; background: var(--teal); color: var(--cream); border-color: var(--teal); }
+      .flow:nth-child(2) p { color: rgba(247,245,239,.78); }
+      .flow:nth-child(3), .flow:nth-child(4), .flow:nth-child(5) { grid-column: span 2; }
+      .flow .num { font-family: var(--mono); font-size: 12px; color: var(--terra); letter-spacing: .1em; }
+      .flow h3 { font-size: 25px; margin: 10px 0 10px; }
+      .flow p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+      .flow svg { width: 40px; height: 40px; margin-bottom: 14px; }
+
+      /* steps */
+      .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
+      .steps li { border-top: 2px solid var(--teal); padding-top: 18px; }
+      .steps li::before { counter-increment: s; content: "0" counter(s); font-family: var(--serif); font-size: 44px; color: var(--terra); display: block; line-height: 1; margin-bottom: 10px; }
+      .steps h3 { font-size: 21px; margin-bottom: 6px; }
+      .steps p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* pricing */
+      .pricing { background: var(--teal); color: var(--cream); }
+      .pricing .eyebrow { color: #f2a48f; }
+      .pricing .sec-head p { color: rgba(247,245,239,.78); }
+      .toggle { display: inline-flex; background: rgba(247,245,239,.1); border-radius: 999px; padding: 4px; margin-bottom: 34px; }
+      .toggle button { background: none; border: 0; color: var(--cream); font: 600 14px var(--sans); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+      .toggle button[aria-pressed="true"] { background: var(--cream); color: var(--teal); }
+      .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .plan { background: rgba(247,245,239,.06); border: 1px solid rgba(247,245,239,.18); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; }
+      .plan.feature { background: var(--cream); color: var(--teal); border-color: var(--cream); }
+      .plan h3 { font-size: 26px; }
+      .plan .cap { font-size: 14px; opacity: .8; margin: 4px 0 18px; }
+      .price { font-family: var(--serif); font-size: 40px; line-height: 1; }
+      .price small { font-family: var(--sans); font-size: 14px; opacity: .75; }
+      .alt { font-size: 13.5px; opacity: .8; margin-top: 8px; min-height: 22px; }
+      .plan ul { list-style: none; padding: 0; margin: 20px 0 0; font-size: 14.5px; }
+      .plan li { padding: 6px 0; border-top: 1px dashed rgba(247,245,239,.2); }
+      .plan.feature li { border-color: var(--line); }
+      .tag { align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--terra); color: #fffaf4; padding: 3px 9px; border-radius: 99px; margin-bottom: 12px; }
+      .fine { margin-top: 28px; font-size: 14px; color: rgba(247,245,239,.75); max-width: 760px; }
+
+      /* privacy */
+      .privacy .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+      .vault { background: var(--paper); border: 1.5px solid var(--teal); border-radius: 22px; padding: 30px; }
+      .vault svg { width: 100%; height: auto; }
+      .facts { display: grid; gap: 14px; }
+      .fact { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px; background: var(--paper); border-radius: var(--r); border: 1px solid var(--line); }
+      .fact .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--blush); display: grid; place-items: center; color: var(--terra-deep); }
+      .fact h3 { font-family: var(--sans); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+      .fact p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+      .honest { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--terra); background: var(--blush); border-radius: 0 10px 10px 0; font-size: 15px; }
+
+      /* customer app availability */
+      .download { background: var(--mint); }
+      .download-panel { background: var(--paper); border: 1.5px solid var(--teal); border-radius: 26px; padding: 44px; }
+      .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+      .store { padding: 24px; border-radius: 16px; background: var(--teal); color: var(--cream); }
+      .store h3 { font-size: 24px; margin: 6px 0; color: var(--cream); }
+      .store p { margin: 0; opacity: .85; }
+      .store-status { display: inline-block; margin-top: 16px; padding: 5px 10px; border-radius: 99px; background: var(--cream); color: var(--teal); font-size: 13px; font-weight: 600; }
+      .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+
+      /* footer */
+      footer { background: #122d2f; color: rgba(247,245,239,.8); padding: 64px 0 34px; font-size: 15px; }
+      .foot { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+      footer h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #f2a48f; margin: 0 0 12px; font-weight: 500; }
+      footer ul { list-style: none; padding: 0; margin: 0; }
+      footer li { padding: 4px 0; }
+      footer a { text-decoration: none; }
+      footer a:hover { color: var(--cream); text-decoration: underline; }
+      footer .brand { color: var(--cream); }
+      .copy { border-top: 1px solid rgba(247,245,239,.12); margin-top: 44px; padding-top: 20px; font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+      .reveal { opacity: 1; transform: none; }
+      .reveal.in { opacity: 1; transform: none; }
+      .no-js .reveal { opacity: 1; transform: none; }
+
+      @media (max-width: 960px) {
+        .hero .wrap, .privacy .wrap { grid-template-columns: 1fr; }
+        .plans { grid-template-columns: 1fr 1fr; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .flows { grid-template-columns: 1fr 1fr; }
+        .flow:nth-child(n) { grid-column: span 1; }
+        .flow:nth-child(5) { grid-column: span 2; }
+      }
+      @media (max-width: 640px) {
+        body { font-size: 16px; }
+        section { padding: 68px 0; }
+        .hero { padding: 44px 0 70px; }
+        .ledger, .plans, .steps, .flows, .foot { grid-template-columns: 1fr; }
+        .flow:nth-child(5) { grid-column: span 1; }
+        .ledger .before { border-right: 0; border-bottom: 1.5px solid var(--teal); }
+        .download-panel { padding: 26px; }
+        .stores { grid-template-columns: 1fr; }
+        .phone { width: 260px; }
+        .fn1 { left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body class="no-js">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="My Kirayedar home">
+          <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#183B3D"/><path d="M14 32 32 16l18 16v16H14z" fill="#F7F5EF"/><rect x="27" y="36" width="10" height="12" fill="#D65D45"/></svg>
+          <span>My Kirayedar<small>rental notebook</small></span>
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <ul class="links" id="nav-links">
+          <li><a href="#workflows">Workflows</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a class="btn btn-primary" href="#download">Get the app</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">For landlords across India</span>
+            <h1>Every tenant, every rupee, <em>one quiet notebook.</em></h1>
+            <p class="lede">My Kirayedar keeps tenant details, agreement dates, rent and deposits, reminders and private documents together on your phone — so you stop digging through diaries, chats and gallery photos.</p>
+            <div class="ctas">
+              <a class="btn btn-primary" href="#download">Get My Kirayedar</a>
+              <a class="btn btn-ghost" href="#pricing">See pricing</a>
+            </div>
+            <p class="hindi">Kiraya, kiraydar, kagaz — sab ek jagah.</p>
+          </div>
+          <div class="phone-stage" aria-hidden="true">
+            <div class="arch"></div>
+            <div class="phone">
+              <div class="bar"><span>9:41</span><span>My Kirayedar</span></div>
+              <h4>Namaste, Ritu ji</h4>
+              <div class="sub">Your properties this month</div>
+              <div class="summary">
+                <div><b>₹38,500</b><span>Rent recorded</span></div>
+                <div><b>₹1,12,000</b><span>Deposits held</span></div>
+              </div>
+              <div class="row"><div class="av">AS</div><div class="who">Arjun Sethi<small>Flat 2B · ₹14,000</small></div><span class="chip">Paid</span></div>
+              <div class="row"><div class="av t">MK</div><div class="who">Meera Kulkarni<small>Shop 1 · ₹9,500</small></div><span class="chip due">Due 5th</span></div>
+              <div class="row"><div class="av">FN</div><div class="who">Farhan Naqvi<small>Room 3 · ₹6,000</small></div><span class="chip">Paid</span></div>
+              <div class="row" style="border:0"><div class="av t">PD</div><div class="who">Priya D'Souza<small>Flat 1A · ₹9,000</small></div><span class="chip due">Agreement ends</span></div>
+            </div>
+            <div class="float-note fn1"><b>Agreement copy</b>Stored privately</div>
+            <div class="float-note fn2">Reminder: rent due on 5th</div>
+            <p style="position:absolute;bottom:-28px;font-size:11px;color:var(--muted)">Illustrative screen · sample records</p>
+          </div>
+        </div>
+      </section>
+      <div class="toran" aria-hidden="true"></div>
+
+      <section>
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Why it exists</span>
+            <h2>Renting out a flat shouldn't need three diaries.</h2>
+            <p>Most landlords we picture run a few rooms, a shop or a floor or two — and keep it all in their head. My Kirayedar is the tidy version of that head.</p>
+          </div>
+          <div class="ledger reveal">
+            <div class="before">
+              <h3>The old way</h3>
+              <ul>
+                <li>Rent notes in a diary, deposits in memory</li>
+                <li>Aadhaar photos lost somewhere in the gallery</li>
+                <li>Agreement renewal remembered a week late</li>
+                <li>"Who paid this month?" asked every month</li>
+              </ul>
+            </div>
+            <div class="after">
+              <h3>With My Kirayedar</h3>
+              <ul>
+                <li>One record per tenant, with rent and deposit</li>
+                <li>Agreement and KYC copies kept privately</li>
+                <li>Move-in and agreement dates in view</li>
+                <li>Reminders for what's coming up next</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflows" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Landlord workflows</span>
+            <h2>Built around the jobs you actually do.</h2>
+          </div>
+          <div class="flows">
+            <article class="flow reveal">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#183B3D" stroke-width="2" aria-hidden="true"><rect x="6" y="5" width="28" height="30" rx="4"/><circle cx="20" cy="16" r="5"/><path d="M11 30c2-5 16-5 18 0"/></svg>
+              <span class="num">01 · MOVE-IN</span>
+              <h3>Add a tenant in a couple of minutes</h3>
+              <p>Name, phone, unit, move-in date, agreement dates, rent amount and deposit — saved as one clean record you can open any time.</p>
+            </article>
+            <article class="flow reveal">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#F7F5EF" stroke-width="2" aria-hidden="true"><path d="M12 8h16M12 15h16M12 8c8 0 8 7 0 7l12 17"/></svg>
+              <span class="num">02 · RENT &amp; DEPOSIT</span>
+              <h3>Know what's recorded and what's due</h3>
+              <p>Track monthly rent and the deposit you're holding for each tenant. You record payments; the app keeps the ledger straight. No money moves through it.</p>
+            </article>
+            <article class="flow reveal">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#D65D45" stroke-width="2" aria-hidden="true"><path d="M20 6a9 9 0 0 1 9 9v7l3 5H8l3-5v-7a9 9 0 0 1 9-9zM16 31a4 4 0 0 0 8 0"/></svg>
+              <span class="num">03 · REMINDERS</span>
+              <h3>Dates that don't slip</h3>
+              <p>In-app reminders for rent days and agreement end dates.</p>
+            </article>
+            <article class="flow reveal">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#183B3D" stroke-width="2" aria-hidden="true"><path d="M10 5h14l6 6v24H10z"/><path d="M24 5v6h6M15 20h10M15 26h10"/></svg>
+              <span class="num">04 · DOCUMENTS</span>
+              <h3>Agreements &amp; KYC, kept private</h3>
+              <p>Attach agreement copies and ID documents to the right tenant.</p>
+            </article>
+            <article class="flow reveal">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#183B3D" stroke-width="2" aria-hidden="true"><path d="M6 34V18l8-6 8 6v16M22 34V12l6-5 6 5v22M4 34h32"/></svg>
+              <span class="num">05 · GROW</span>
+              <h3>From one room to thirty</h3>
+              <p>Start free with one tenant, add places as you need them.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">How it works</span>
+            <h2>Four steps. No paperwork about paperwork.</h2>
+          </div>
+          <ol class="steps reveal">
+            <li><h3>Sign in</h3><p>Create your account on the app. Your records belong to that account.</p></li>
+            <li><h3>Add tenants</h3><p>Fill in unit, rent, deposit and agreement dates.</p></li>
+            <li><h3>Attach documents</h3><p>Add agreement and KYC copies to each tenant's record.</p></li>
+            <li><h3>Check in monthly</h3><p>Record rent, glance at reminders, close the app.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Pricing</span>
+            <h2>Priced per tenant, not per promise.</h2>
+            <p>Start free. Upgrade only when you have more tenants to look after. All purchases happen inside the app — there's no billing on this website.</p>
+          </div>
+          <div class="toggle" role="group" aria-label="Billing period">
+            <button type="button" aria-pressed="true" data-period="m">Monthly</button>
+            <button type="button" aria-pressed="false" data-period="y">Yearly</button>
+          </div>
+          <div class="plans">
+            <div class="plan">
+              <h3>Free</h3><div class="cap">1 tenant</div>
+              <div class="price">₹0</div><div class="alt">No subscription charge</div>
+              <ul><li>Tenant record, rent &amp; deposit</li><li>Reminders</li><li>No cloud document upload</li></ul>
+            </div>
+            <div class="plan">
+              <h3>Basic</h3><div class="cap">Pay per tenant place</div>
+              <div class="price" data-m="₹10" data-y="₹120"><span class="pv-val">₹10</span> <small class="pv-per" data-m="/ place / month" data-y="/ place / year">/ place / month</small></div>
+              <div class="alt" data-m="or ₹120/year per place" data-y="or ₹10/month per place">or ₹120/year per place</div>
+              <ul><li>Choose exactly how many places</li><li>Private cloud document upload</li></ul>
+            </div>
+            <div class="plan feature">
+              <span class="tag">Room to grow</span>
+              <h3>Plus</h3><div class="cap">Up to 10 tenants</div>
+              <div class="price" data-m="₹99" data-y="₹999"><span class="pv-val">₹99</span> <small class="pv-per" data-m="/ month" data-y="/ year">/ month</small></div>
+              <div class="alt" data-m="or ₹999/year" data-y="or ₹99/month">or ₹999/year</div>
+              <ul><li>10 tenant records</li><li>Private cloud document upload</li></ul>
+            </div>
+            <div class="plan">
+              <h3>Portfolio</h3><div class="cap">Up to 30 tenants</div>
+              <div class="price" data-m="₹249" data-y="₹2,499"><span class="pv-val">₹249</span> <small class="pv-per" data-m="/ month" data-y="/ year">/ month</small></div>
+              <div class="alt" data-m="or ₹2,499/year" data-y="or ₹249/month">or ₹2,499/year</div>
+              <ul><li>30 tenant records</li><li>Private cloud document upload</li></ul>
+            </div>
+          </div>
+          <p class="fine">Prices in INR. Applicable tax and payment-provider charges are shown at checkout before you pay. Plans are purchased and managed in the app only. My Kirayedar records rent you've received — it does not collect rent from tenants.</p>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy">
+        <div class="wrap">
+          <div class="reveal">
+            <span class="eyebrow">Privacy</span>
+            <h2 style="font-size:clamp(32px,4.4vw,52px);margin:14px 0 18px">Your tenants trusted you with their papers.</h2>
+            <p style="color:var(--ink-soft)">We treat that seriously, and we'd rather be plain about how it works than make big claims.</p>
+            <div class="vault" aria-hidden="true">
+              <svg viewBox="0 0 320 200"><rect x="40" y="30" width="240" height="150" rx="16" fill="#183B3D"/><rect x="56" y="46" width="208" height="118" rx="10" fill="none" stroke="#F7F5EF" stroke-opacity=".3" stroke-dasharray="5 5"/><circle cx="160" cy="105" r="34" fill="#F7F5EF"/><circle cx="160" cy="105" r="22" fill="none" stroke="#D65D45" stroke-width="4"/><path d="M160 83v10M160 117v10M138 105h10M172 105h10" stroke="#D65D45" stroke-width="4" stroke-linecap="round"/><rect x="90" y="8" width="70" height="44" rx="4" fill="#F7E6DC" transform="rotate(-8 125 30)"/><rect x="170" y="10" width="64" height="40" rx="4" fill="#E9F0EC" transform="rotate(6 200 30)"/></svg>
+            </div>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3>Records tied to your account</h3><p>Tenant records and document details sync privately to the account you sign in with. They aren't published anywhere.</p></div></div>
+            <div class="fact"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 18a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1-1 8z"/></svg></div><div><h3>Private cloud upload on paid plans</h3><p>Basic, Plus and Portfolio can upload documents to private storage. Downloading needs you signed in as the account owner, and uses short-lived links — never public URLs.</p></div></div>
+            <div class="fact"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div><div><h3>"Local only" means local only</h3><p>Files marked Local only stay on that phone and are not backed up. If the phone is lost or reset, those files go with it.</p></div></div>
+            <div class="fact"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><h3>Consent comes first</h3><p>Collect only the documents needed for the tenancy. Explain why you need them and obtain your tenant's consent before uploading.</p></div></div>
+            <p class="honest">No system is perfectly secure, and we don't claim any compliance certification. We design for privacy and tell you exactly where your files live.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <div class="download-panel reveal">
+            <span class="eyebrow">Made for your phone</span>
+            <h2 id="download-title" style="font-size:clamp(30px,4vw,46px);margin:14px 0">Your rental records. Wherever you are.</h2>
+            <p style="color:var(--ink-soft);margin:0">Manage tenants, record rent and keep important documents together with My Kirayedar.</p>
+            <div class="stores" aria-label="App availability">
+              <div class="store">
+                <p>For Android phones</p>
+                <h3>Google Play</h3>
+                <span class="store-status">Coming soon</span>
+              </div>
+              <div class="store">
+                <p>For iPhone</p>
+                <h3>App Store</h3>
+                <span class="store-status">Coming soon</span>
+              </div>
+            </div>
+            <p class="note">Store downloads will be available here when the app launches. Start with one tenant free.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="#top">
+              <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F7F5EF"/><path d="M14 32 32 16l18 16v16H14z" fill="#183B3D"/><rect x="27" y="36" width="10" height="12" fill="#D65D45"/></svg>
+              My Kirayedar
+            </a>
+            <p style="max-width:340px;margin-top:14px">The warm, practical rental notebook for landlords in India.</p>
+          </div>
+          <nav aria-label="Product">
+            <h4>Product</h4>
+            <ul><li><a href="#workflows">Workflows</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#download">Get the app</a></li></ul>
+          </nav>
+          <nav aria-label="Trust">
+            <h4>Trust</h4>
+            <ul><li><a href="#privacy">Privacy &amp; documents</a></li></ul>
+          </nav>
+        </div>
+        <div class="copy"><span>My Kirayedar</span><span>Prices in INR · Purchases in app only</span></div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.body.classList.remove("no-js");
+
+        var btn = document.getElementById("menu-btn");
+        var links = document.getElementById("nav-links");
+        function closeMenu() { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+        btn.addEventListener("click", function () {
+          var open = links.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        links.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && links.classList.contains("open")) { closeMenu(); btn.focus(); }
+        });
+
+        var toggles = document.querySelectorAll(".toggle button");
+        toggles.forEach(function (t) {
+          t.addEventListener("click", function () {
+            var p = t.getAttribute("data-period");
+            toggles.forEach(function (o) { o.setAttribute("aria-pressed", o === t ? "true" : "false"); });
+            document.querySelectorAll(".plan .price[data-m]").forEach(function (el) {
+              el.querySelector(".pv-val").textContent = el.getAttribute("data-" + p);
+              var per = el.querySelector(".pv-per");
+              per.textContent = per.getAttribute("data-" + p);
+            });
+            document.querySelectorAll(".plan .alt[data-m]").forEach(function (el) {
+              el.textContent = el.getAttribute("data-" + p);
+            });
+          });
+        });
+
+      })();
+    </script>
+  </body>
+</html>

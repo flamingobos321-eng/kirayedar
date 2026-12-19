@@ -1,0 +1,16 @@
+{
+  "version": "financial-retention-policy-v1-disabled",
+  "disabledPolicyDraft": "my-kiraydar-policy-v1-disabled",
+  "automaticDeletionEnabled": false,
+  "selectiveArchiveEnabled": false,
+  "afterClosureAccess": "app_owner_review_only",
+  "approval": null,
+  "rules": [
+    { "category": "rent_payments", "label": "Rent payments", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null },
+    { "category": "security_deposits", "label": "Security deposits", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null },
+    { "category": "expenses", "label": "Expenses", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null },
+    { "category": "subscription_invoices", "label": "Subscription invoices", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null },
+    { "category": "payment_transactions", "label": "Payment transactions and refunds", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null },
+    { "category": "financial_audit", "label": "Related audit records", "period": null, "startEvent": null, "requiredFields": [], "legalBasis": null, "approval": null }
+  ]
+}

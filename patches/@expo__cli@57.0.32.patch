@@ -1,0 +1,171 @@
+diff --git a/build/src/start/server/DevToolsPlugin.schema.js b/build/src/start/server/DevToolsPlugin.schema.js
+index 54992f4105a342261d0e10ba8852f7b72419ba4b..507d0928e1c187ce387d840b1db24c531506b887 100644
+--- a/build/src/start/server/DevToolsPlugin.schema.js
++++ b/build/src/start/server/DevToolsPlugin.schema.js
+@@ -23,6 +23,7 @@ function _zod() {
+     };
+     return data;
+ }
++const { boundedSchema } = require("./DevToolsPluginLimits");
+ const CommandParameterSchema = _zod().z.object({
+     name: _zod().z.string().min(1),
+     type: _zod().z.enum([
+@@ -46,7 +47,7 @@ const CliExtensionsSchema = _zod().z.object({
+     commands: _zod().z.array(CommandSchema).min(1),
+     entryPoint: _zod().z.string().min(1)
+ });
+-const PluginSchema = _zod().z.object({
++const PluginSchema = boundedSchema(_zod().z, _zod().z.object({
+     packageName: _zod().z.string().min(1),
+     packageRoot: _zod().z.string().min(1),
+     webpageRoot: _zod().z.string().optional(),
+@@ -56,7 +57,7 @@ const PluginSchema = _zod().z.object({
+     ]).optional(),
+     serverEntryPoint: _zod().z.string().optional(),
+     cliExtensions: CliExtensionsSchema.optional()
+-});
++}));
+ const DevToolsPluginOutputLinesSchema = _zod().z.union([
+     _zod().z.object({
+         type: _zod().z.literal('text'),
+@@ -79,6 +80,6 @@ const DevToolsPluginOutputLinesSchema = _zod().z.union([
+         text: _zod().z.string().optional()
+     })
+ ]);
+-const DevToolsPluginOutputSchema = _zod().z.array(DevToolsPluginOutputLinesSchema);
++const DevToolsPluginOutputSchema = boundedSchema(_zod().z, _zod().z.array(DevToolsPluginOutputLinesSchema));
+ 
+ //# sourceMappingURL=DevToolsPlugin.schema.js.map
+\ No newline at end of file
+diff --git a/build/src/start/server/DevToolsPluginCliExtensionResults.js b/build/src/start/server/DevToolsPluginCliExtensionResults.js
+index 15e81262a7756987084b5241ec4c65b761263e4e..b9b9f72c82173350c754f3c9ddd16467de1e8e4f 100644
+--- a/build/src/start/server/DevToolsPluginCliExtensionResults.js
++++ b/build/src/start/server/DevToolsPluginCliExtensionResults.js
+@@ -16,38 +16,43 @@ function _nodebuffer() {
+     return data;
+ }
+ const _DevToolsPluginschema = require("./DevToolsPlugin.schema");
+-// Cap accumulated output at V8's max single-string length to bound heap growth.
+-const MAX_OUTPUT_LENGTH = _nodebuffer().constants.MAX_STRING_LENGTH;
++const { LIMITS } = require("./DevToolsPluginLimits");
++const MAX_OUTPUT_LENGTH = LIMITS.outputChars;
+ class DevToolsPluginCliExtensionResults {
+     constructor(onOutput){
+         this.onOutput = onOutput;
+         this._output = [];
+         this._totalLength = 0;
+         this._truncated = false;
++        this._chunks = 0;
+     }
+     append(output, level = 'info') {
+         if (this._truncated) return;
+-        if (this._totalLength + output.length > MAX_OUTPUT_LENGTH) {
+-            this._truncated = true;
+-            const message = {
+-                type: 'text',
+-                text: `Output truncated: plugin exceeded V8's max string length (${MAX_OUTPUT_LENGTH} chars). Reduce output, paginate, or write to a file.`,
+-                level: 'error'
+-            };
+-            this._output.push(message);
+-            this.onOutput == null ? void 0 : this.onOutput.call(this, [
+-                message
+-            ]);
++        if (typeof output !== 'string' || ++this._chunks > LIMITS.chunks ||
++            this._totalLength + output.length > MAX_OUTPUT_LENGTH ||
++            Buffer.byteLength(output, 'utf8') > LIMITS.chunkBytes) {
++            this.truncateOutput();
+             return;
+         }
+         this._totalLength += output.length;
+         const results = this.parseOutputText(output, level);
++        if (this._output.length + results.length > LIMITS.outputRecords) {
++            this.truncateOutput();
++            return;
++        }
+         this._output.push(...results);
+         this.onOutput == null ? void 0 : this.onOutput.call(this, results);
+     }
+     isTruncated() {
+         return this._truncated;
+     }
++    truncateOutput() {
++        if (this._truncated) return;
++        this._truncated = true;
++        const message = { type: 'text', text: 'Output truncated: development plugin exceeded bounded output limits. Paginate or write to a file.', level: 'error' };
++        this._output.push(message);
++        this.onOutput == null ? void 0 : this.onOutput.call(this, [message]);
++    }
+     exit(code) {
+         if (code === 0) return;
+         this.append(`Process exited with code ${code}`, 'error');
+@@ -56,6 +61,9 @@ class DevToolsPluginCliExtensionResults {
+         return this._output;
+     }
+     parseOutputText(txt, level = 'info') {
++        if (typeof txt !== 'string' || Buffer.byteLength(txt, 'utf8') > LIMITS.chunkBytes) {
++            return [{ type: 'text', text: 'Plugin output rejected: chunk exceeds bounded input limits.', level: 'error' }];
++        }
+         // Validate against schema
+         try {
+             const result = _DevToolsPluginschema.DevToolsPluginOutputSchema.safeParse(JSON.parse(txt));
+@@ -72,6 +80,9 @@ class DevToolsPluginCliExtensionResults {
+         } catch  {
+             // Not JSON, treat as plain text
+             const lines = txt.split('\n');
++            if (lines.length > LIMITS.array || lines.some(line => line.length > LIMITS.string)) {
++                return [{ type: 'text', text: 'Plugin output rejected: text exceeds bounded input limits.', level: 'error' }];
++            }
+             const results = [];
+             for (const line of lines){
+                 if (line) {
+diff --git a/build/src/start/server/DevToolsPluginLimits.js b/build/src/start/server/DevToolsPluginLimits.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..e4cb27dc4708da170a65b65dc9a6410a61a5a837
+--- /dev/null
++++ b/build/src/start/server/DevToolsPluginLimits.js
+@@ -0,0 +1,45 @@
++"use strict";
++// Local compatibility mitigation for GHSA-mrhx-c7xc-m3w5. Zod 3 is retained.
++// Reject before legacy array validation can accumulate an unbounded issue list.
++const LIMITS = Object.freeze({
++    nodes: 4096, depth: 8, array: 1024, keys: 128, string: 32768,
++    chunkBytes: 262144, outputChars: 1048576, outputRecords: 4096, chunks: 256
++});
++function withinBudget(value) {
++    let remaining = LIMITS.nodes;
++    let remainingCharacters = LIMITS.outputChars;
++    const ancestors = new WeakSet();
++    function visit(item, depth) {
++        if (--remaining < 0 || depth > LIMITS.depth) return false;
++        if (typeof item === "string") return (remainingCharacters -= item.length) >= 0 && item.length <= LIMITS.string;
++        if (item === null || item === undefined || typeof item === "boolean") return true;
++        if (typeof item === "number") return Number.isFinite(item);
++        if (typeof item !== "object") return false;
++        if (ancestors.has(item)) return false;
++        const array = Array.isArray(item);
++        if (array && item.length > LIMITS.array) return false;
++        const prototype = Object.getPrototypeOf(item);
++        if (prototype !== null && prototype !== Object.prototype && prototype !== Array.prototype) return false;
++        ancestors.add(item);
++        let keys = 0;
++        for (const key in item) {
++            if (!Object.prototype.hasOwnProperty.call(item, key)) continue;
++            if (++keys > (array ? LIMITS.array : LIMITS.keys) || key.length > LIMITS.string || (remainingCharacters -= key.length) < 0) return false;
++            const descriptor = Object.getOwnPropertyDescriptor(item, key);
++            if (!descriptor || descriptor.get || descriptor.set || !visit(descriptor.value, depth + 1)) return false;
++        }
++        ancestors.delete(item);
++        return true;
++    }
++    return visit(value, 0);
++}
++function boundedSchema(z, schema) {
++    return z.preprocess((value, context) => {
++        if (!withinBudget(value)) {
++            context.addIssue({ code: z.ZodIssueCode.custom, message: "Development plugin input exceeds validation limits.", fatal: true });
++            return z.NEVER;
++        }
++        return value;
++    }, schema);
++}
++module.exports = { LIMITS, boundedSchema };

@@ -1,0 +1,69 @@
+modules = ["nodejs-24", "python-base-3.13", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "security-regressions"
+
+[[workflows.workflow]]
+name = "security-regressions"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm run security:check && pnpm run security:check:self-test"
+
+[workflows.workflow.metadata]
+isValidation = true
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 180000
+
+[userenv]
+
+[userenv.shared]
+APP_OWNER_EMAIL = "vikrantadams@gmail.com"
+WHOP_COMPANY_ID = "biz_SN2sRlFlVxfnGG"
+WHOP_FIVE_PLAN_ID = "plan_x8nf1PlmL0ltW"
+WHOP_TWENTY_PLAN_ID = "plan_dLWuEJaLpbC5e"
+WHOP_FINAL_PRODUCT_ID = "prod_PiwJ9Q4iC0PfJ"
+
+[userenv.development]
+BILLING_PUBLIC_URL = "https://45585daf-f117-4bc4-87a6-2474557b862c-00-5xqrmzb923nv.pike.replit.dev"
+
+[userenv.production]
+DELETION_LEDGER_DIR = "/replit-objstore-06c81256-a9c2-4863-9cf8-4eeb59aecefa/private/deletion-ledger"
+RECOVERY_LOCKED = "true"
+BILLING_PUBLIC_URL = "https://my-kiraydar.replit.app"
+EXPO_PUBLIC_API_URL = "https://my-kiraydar.replit.app"
+
+[nix]
+channel = "stable-25_05"
+packages = ["freetype", "gumbo", "harfbuzz", "jbig2dec", "libjpeg_turbo", "mupdf", "openjpeg", "swig", "xcbuild"]
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[objectStorage]
+defaultBucketID = "replit-objstore-df2de7c3-9e5c-4fad-bfd6-663e85ded950"

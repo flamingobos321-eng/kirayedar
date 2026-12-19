@@ -1,0 +1,25 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "production:readiness": "node scripts/production-readiness.cjs",
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
+    "build": "pnpm run security:check && pnpm run privacy:check && pnpm run typecheck && pnpm -r --if-present run build",
+    "build:product": "pnpm run security:check && pnpm run privacy:check && pnpm run typecheck && pnpm --filter @workspace/api-server run build && pnpm --filter @workspace/my-kirayedaar run build",
+    "privacy:check": "pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/lib/retentionPolicy.test.ts ../artifacts/api-server/src/lib/privacyArchive.test.ts ../artifacts/api-server/src/lib/financialRetentionConfig.test.ts ../artifacts/api-server/src/lib/recoveryPolicy.test.ts ../artifacts/api-server/src/lib/recoveryStorage.test.ts ../artifacts/api-server/src/lib/httpDomainErrors.test.ts",
+    "privacy:check:db": "pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/lib/tenantPrivacyService.test.ts ../artifacts/api-server/src/lib/deletionService.test.ts ../artifacts/api-server/src/lib/recoveryReplay.test.ts ../artifacts/api-server/src/lib/recoveryScope.test.ts",
+    "privacy:check:isolated": "pnpm --filter @workspace/scripts exec tsx ../artifacts/api-server/src/scripts/isolated-privacy-tests.ts",
+    "privacy:deletion:batch": "pnpm --filter @workspace/scripts exec tsx ../artifacts/api-server/src/scripts/run-deletion-batch.ts",
+    "security:check": "node scripts/security/check.cjs",
+    "security:check:self-test": "node --test scripts/security/check.test.cjs",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "typescript": "~5.9.3",
+    "yaml": "^2.9.1"
+  }
+}

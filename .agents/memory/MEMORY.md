@@ -1,0 +1,14 @@
+- [Clerk reviewer sign-in](clerk-demo-sign-in.md) — No paid-dashboard dependency; evaluate scoped backend tickets before migration, and require fresh Android proof before production.
+- [Monthly payment channel](monthly-payment-channel.md) — direct native purchases use expo-iap, not RevenueCat; real sandbox transactions are required for purchase verification.
+- [Payment-backed access](payment-backed-access.md) — provider-active status alone is not paid access, and expired access is not proof that renewal stopped.
+- [Package transitions](package-transitions.md) — retain legacy subscriptions; Basic uses explicit tenant capacity, never automatic unapproved charges.
+- [Expo Router links](expo-router-slot.md) — flatten immediate Link-asChild child styles; arrays can crash signed-in screens despite passing typechecks.
+- [Owner workspace](owner-workspace.md) — the app owner wants an administration-only dashboard, not personal landlord tabs or a Free-plan allowance.
+- [Release build isolation](release-build-isolation.md) — other artifacts can occupy Metro's default port; packaging must own an isolated bundler and release environment.
+- [Privacy retention](privacy-retention-decisions.md) — general policy is not category-specific financial approval; confirmed move-out, not agreement expiry, governs tenancy review.
+- [Backup recovery evidence](backup-recovery.md) — bucket-policy access can be denied; historical unlinked erasures need independent mapping or verified backup expiry.
+- [Dependency compatibility](dependency-compatibility.md) — keep API upgrades separate from Expo contracts; local backports do not justify suppressing version-audit findings.
+- [Marketing and Expo routing](marketing-expo-routing.md) — Expo's root handler precedes custom Metro middleware; keep browser marketing and native preview traffic distinct.
+- [Notebook availability](deployment-liveness.md) — optional recovery reports must not block normal sign-in; preserve subject/file erasure checks and destructive-work locks.
+- [Google Play OAuth](google-play-oauth.md) — a missing request scope is not fixed by consent scopes or test users; avoid repeated credential recreation.
+- [India-only market](india-market.md) — My Kirayedar serves Indian landlords; prioritize India-specific workflows and avoid importing US-only requirements.

@@ -1,0 +1,62 @@
+{
+  "id": "my-kiraydar-policy-v1-disabled",
+  "executionMode": "disabled",
+  "activationApproved": false,
+  "source": {
+    "path": "attached_assets/approved_1793182588388.docx",
+    "sha256": "2746ec1eb30571729520b6999b358c7182e2b15a4e2d36ae595fb369a7cb18c0",
+    "title": "MY KIRAYDAR DATA RETENTION AND DELETION POLICY",
+    "version": "1.0",
+    "effectiveDate": "2026-10-28",
+    "status": "owner_supplied_approved_policy"
+  },
+  "accountClosure": {
+    "sourceSections": [4, 5, 6, 10],
+    "event": "confirmed_landlord_account_closure",
+    "sourceField": null,
+    "maximumEligibleDeletionDelayDays": 30,
+    "isMinimumRetentionPeriod": false,
+    "processingTimezone": null,
+    "deadlineCalculationConvention": null,
+    "whileAccountActive": "Keep financial records while the landlord account is active.",
+    "expiryAction": "Delete eligible records within 30 days of account closure, except documented legal holds or applicable retention obligations."
+  },
+  "categoryInstructions": [
+    { "category": "rent_payments", "sourceRows": ["Rent and security-deposit records"], "deadline": "accountClosure" },
+    { "category": "security_deposits", "sourceRows": ["Rent and security-deposit records", "Refunds, adjustments and deposit settlements"], "deadline": "accountClosure" },
+    { "category": "expenses", "sourceRows": ["Landlord expense records"], "deadline": "accountClosure" },
+    { "category": "subscription_invoices", "sourceRows": ["Subscription invoices and billing records"], "deadline": "accountClosure" },
+    { "category": "payment_transactions", "sourceRows": ["Payment transaction records", "Refunds, adjustments and deposit settlements"], "deadline": "accountClosure" },
+    { "category": "financial_audit", "sourceRows": ["Financial audit records"], "deadline": "accountClosure" }
+  ],
+  "tenantClosure": {
+    "sourceSections": [2, 3, 4, 11],
+    "event": "confirmed_tenancy_closure",
+    "maximumEligibleDeletionDelayDays": 30,
+    "requiresActiveLandlordAccount": true,
+    "onlyRecordsAssociatedWithThatTenancy": true,
+    "agreementExpiryIsClosure": false,
+    "changesExistingAgreementRules": false,
+    "appliesAsFinancialStartTrigger": false
+  },
+  "exceptions": {
+    "sourceSections": [4, 7, 8],
+    "requiresDocumentedReason": true,
+    "requiresAuthorisedAdministrator": true,
+    "requiresReviewDate": true,
+    "requiresDocumentedContinueOrReleaseDecision": true,
+    "automaticReleaseEnabled": false,
+    "defaultReviewIntervalDays": null,
+    "afterClosureAccess": "app_owner_review_only",
+    "requiresAccessAudit": true
+  },
+  "unresolved": {
+    "qualifiedAdviserApprovalReference": null,
+    "perCategoryRequiredFinancialFields": null,
+    "perCategoryLegalBases": null,
+    "perCategoryExceptionRetentionPeriodsAndStartEvents": null,
+    "refundAdjustmentAndSettlementExtractionMappings": null,
+    "backupExpiryDays": null,
+    "backupAndRecoveryVerification": "unverified"
+  }
+}

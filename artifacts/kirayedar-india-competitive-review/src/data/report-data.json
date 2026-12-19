@@ -1,0 +1,354 @@
+{
+  "title": "My Kirayedar: India Market Review",
+  "subtitle": "A focused comparison for small Indian landlords",
+  "date": "November 5, 2026",
+  "positioning": "For independent Indian landlords who need a dependable place to track tenants, rent, agreements, deposits, expenses and tenancy documents, My Kirayedar is a landlord-first digital notebook. Unlike spreadsheets and WhatsApp threads, it connects those records in one private mobile workspace without requiring tenant accounts or online rent collection. [P1, P2]",
+  "executiveSummary": "My Kirayedar already covers the essential notebook: tenant and property records, rent/payment history, deposits, expenses, date-based reminders, private document storage and CSV reports. The main product opportunity is not to copy a full PG or property-operations suite. It is to make the monthly record easier to close and share, while keeping the app owner-controlled, simple and privacy-conscious. [P1, P2]",
+  "pricingAnalysis": "Price pressure is real. The project decision prices Basic by tenant capacity; the remembered 9-tenant Apple annual price is INR 1,079/year, but current store metadata was not rechecked. MyRentMitra’s page showed INR 599/year promotional and INR 899 regular for a 10-renter Starter tier, while RentalFlo claims free forever and Bhadaa offers a free one-property tier plus INR 49/month. At face value, My Kirayedar is about 20% above MyRentMitra’s displayed regular price and 80% above its promotion. These are not like-for-like offers; either validate that landlords value My Kirayedar’s simpler/private workflow or strengthen the paid value before changing price. [P2, S1, S4, S7]",
+  "recommendations": [
+    {
+      "rank": 1,
+      "title": "Add a rent bill and shareable receipt",
+      "detail": "Let the landlord assemble a month’s rent and optional charges, record full or partial payment, then save/share a simple PDF receipt or tenant statement with the remaining balance. Keep this as recordkeeping; do not collect rent or imply a bank-confirmed payment.",
+      "why": "MyRentMitra, Bhadaa and RoomRental publicly emphasize bills, receipts or payment statements. My Kirayedar currently records payments and exports ledgers as CSV, but has no monthly PDF receipt/bill flow. [P1, S4, S7, S8]"
+    },
+    {
+      "rank": 2,
+      "title": "Make Indian payment references explicit",
+      "detail": "Add an optional payment method (cash, UPI, bank transfer, cheque, other) and UPI/reference number to each rent entry; keep the existing note field for context. Offer a manually initiated WhatsApp share with the saved receipt.",
+      "why": "This improves the payment history landlords already keep without adding payment processing or auto-debit. It is a focused fit for INR rent records and common offline/UPI workflows. [P1, P2]"
+    },
+    {
+      "rank": 3,
+      "title": "Tighten the notebook’s document language",
+      "detail": "Keep agreement files and optional tenancy-related documents. Review whether explicit Aadhaar/PAN/identity-card upload categories are necessary; do not build verification, screening or KYC flows. Use clear, optional labels and keep private storage and access controls.",
+      "why": "The current tenant form offers PAN, Aadhaar, driving-licence and school-ID categories, while the owner says the product is not a KYC platform. This is a product-scope and data-minimisation fit issue, not a reason to add compliance dashboards. [P1, P2]"
+    }
+  ],
+  "alreadyExists": [
+    "Tenant and property records, including agreement date, move-in/out, lease end, monthly rent, due day and deposit. [P1]",
+    "Rent payment history with partial-payment status, month filtering and notes. [P1]",
+    "Expenses by category/property, annual totals, net-income summary and CSV exports. [P1]",
+    "Rent and lease reminder inbox; device alerts are landlord-only, and WhatsApp messages are opened for the landlord to send manually. [P1]",
+    "Private cloud document upload/download on eligible plans, with short-lived access links. [P1]",
+    "Tenant capacity plans. The project’s approved Basic design is capacity-priced; it must not raise charges automatically when tenants are added. The remembered 9-tenant Apple annual price is INR 1,079, but this report does not re-verify current store metadata. [P2]"
+  ],
+  "directCompetitors": [
+    {
+      "id": "mk",
+      "name": "My Kirayedar",
+      "segment": "Small Indian landlords; owner-led notebook",
+      "price": "Project decision: Basic is capacity-priced at INR 10 per tenant/month; annual capacity prices vary. Not a live store-price verification. [P2]",
+      "strength": "Connected tenant, rent, deposit, expense, date and document records; landlord-controlled reminder sharing. [P1]",
+      "tradeoff": "No monthly PDF bill/receipt, tenant portal, online rent collection or PG bed/utility workflow found in the inspected app. [P1]",
+      "source": "[P1, P2]"
+    },
+    {
+      "id": "rf",
+      "name": "RentalFlo",
+      "segment": "Landlords and property owners; property/tenant organization",
+      "price": "Homepage says free forever; vendor claim. [S1]",
+      "strength": "Property, tenant, rent, expense and file management; tenant login, caretaker access and maintenance requests. [S1]",
+      "tradeoff": "Public pages do not establish a detailed monthly-bill, payment-reference or India-specific UPI workflow. This is an evidence gap, not proof those features are absent. [S1]",
+      "source": "[S1]"
+    },
+    {
+      "id": "ro",
+      "name": "RentOK",
+      "segment": "Indian PG, hostel, co-living and flat operators",
+      "price": "No clear owner SaaS price found on the reviewed product page; demo/contact flow. [S2]",
+      "strength": "Broad operator suite: owner/tenant apps, rent payments, complaints, property/room operations, digital onboarding and verification. [S2, S3]",
+      "tradeoff": "Broader than a private notebook and includes tenant-facing/verification workflows the owner does not want. Review evidence is mixed by source: Google Play manager listing showed 3.7/5 and about 1.12K reviews in the search snapshot; the vendor site displayed a different rating. No review themes are inferred from those totals. [S2, S3]",
+      "source": "[S2, S3]"
+    },
+    {
+      "id": "bh",
+      "name": "Bhadaa",
+      "segment": "Indian landlords needing recurring rent bills",
+      "price": "INR 0 for a one-property starter; INR 49/month shown for expanded use. [S4]",
+      "strength": "Rent plus electricity and charges in a bill, GST/TDS settings, flexible partial-payment allocation, PDF bills and reminders. [S4]",
+      "tradeoff": "The reviewed page emphasizes billing/accounting more than tenant-facing or maintenance operations; deeper account-level limits were not independently tested. [S4]",
+      "source": "[S4]"
+    },
+    {
+      "id": "tf",
+      "name": "TenantsFlo",
+      "segment": "Indian apartments, PGs, co-living and multi-unit owners",
+      "price": "Free trial is advertised; public subscription price was not found in the reviewed page. [S5]",
+      "strength": "Per-flat/bed rent, bills, utilities, deposits, expense tracking and portfolio summaries; site advertises automated reminders and UPI reconciliation. [S5]",
+      "tradeoff": "Its positioning includes AI/automation and PG operations, which may exceed the needs of a landlord seeking a quiet notebook. Claims are vendor-stated and were not transaction-tested. [S5]",
+      "source": "[S5]"
+    },
+    {
+      "id": "mr",
+      "name": "MyRentMitra",
+      "segment": "Indian landlords and PG/room owners; Android and web",
+      "price": "Pricing page displayed INR 599/year promotional Starter (up to 10 renters, one property; regular INR 899), plus larger annual plans. Promotion and page are time-sensitive. [S6, S7]",
+      "strength": "Monthly bills, partial payments/balances, room and tenant records, electricity, expenses, WhatsApp reminders, PDF invoices/receipts and exports. [S6, S7]",
+      "tradeoff": "More room/PG and billing structure than a minimal landlord notebook; plan limits and promotion should be rechecked before a price decision. [S6, S7]",
+      "source": "[S6, S7]"
+    },
+    {
+      "id": "rr",
+      "name": "RoomRental",
+      "segment": "Indian landlords and property managers; tenant self-service",
+      "price": "Site states INR 100 per occupied door/month. [S8]",
+      "strength": "UPI/card/netbanking payments and autopay, tenant tickets, reminders, document vault, deposits, reports and Hindi/Gujarati tenant experience. Vendor claims. [S8]",
+      "tradeoff": "A tenant-facing operations product, with online payments and autopay outside My Kirayedar’s current notebook scope. [S8, P2]",
+      "source": "[S8]"
+    }
+  ],
+  "featureLegend": {
+    "Y": "Publicly stated or present in inspected app",
+    "P": "Partial or different from a full bill/collection workflow",
+    "N": "Confirmed not in the inspected My Kirayedar app",
+    "?": "Not clearly stated on the pages/code reviewed; not proof absent"
+  },
+  "featureRows": [
+    {
+      "feature": "Tenant + property records",
+      "weight": 5,
+      "weightNote": "Core scope",
+      "values": { "mk": "Y", "rf": "Y", "ro": "Y", "bh": "Y", "tf": "Y", "mr": "Y", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Rent ledger / partial payment",
+      "weight": 5,
+      "weightNote": "Core scope",
+      "values": { "mk": "Y", "rf": "?", "ro": "?", "bh": "Y", "tf": "?", "mr": "Y", "rr": "?" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Monthly bill / PDF receipt",
+      "weight": 4,
+      "weightNote": "Strong gap",
+      "values": { "mk": "P", "rf": "?", "ro": "Y", "bh": "Y", "tf": "Y", "mr": "Y", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Deposit / move-out settlement",
+      "weight": 4,
+      "weightNote": "Core scope",
+      "values": { "mk": "P", "rf": "?", "ro": "?", "bh": "?", "tf": "Y", "mr": "?", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Rent / agreement reminders",
+      "weight": 4,
+      "weightNote": "Core scope",
+      "values": { "mk": "Y", "rf": "?", "ro": "Y", "bh": "Y", "tf": "Y", "mr": "Y", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Expenses / cashflow reports",
+      "weight": 4,
+      "weightNote": "Core scope",
+      "values": { "mk": "Y", "rf": "Y", "ro": "P", "bh": "?", "tf": "Y", "mr": "Y", "rr": "P" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Private tenancy documents",
+      "weight": 3,
+      "weightNote": "Core scope",
+      "values": { "mk": "Y", "rf": "Y", "ro": "Y", "bh": "P", "tf": "?", "mr": "?", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Tenant portal / maintenance",
+      "weight": 1,
+      "weightNote": "Out of target scope",
+      "values": { "mk": "N", "rf": "Y", "ro": "Y", "bh": "?", "tf": "?", "mr": "?", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "Online rent collection / autopay",
+      "weight": 1,
+      "weightNote": "Not requested",
+      "values": { "mk": "N", "rf": "?", "ro": "Y", "bh": "?", "tf": "Y", "mr": "?", "rr": "Y" },
+      "source": "[P1, S1-S8]"
+    },
+    {
+      "feature": "PG beds / utility allocation",
+      "weight": 1,
+      "weightNote": "Not requested",
+      "values": { "mk": "N", "rf": "?", "ro": "Y", "bh": "P", "tf": "Y", "mr": "Y", "rr": "?" },
+      "source": "[P1, S1-S8]"
+    }
+  ],
+  "competitorKeys": [
+    { "id": "mk", "label": "MyK" },
+    { "id": "rf", "label": "RentalFlo" },
+    { "id": "ro", "label": "RentOK" },
+    { "id": "bh", "label": "Bhadaa" },
+    { "id": "tf", "label": "TenantsFlo" },
+    { "id": "mr", "label": "MyRentMitra" },
+    { "id": "rr", "label": "RoomRental" }
+  ],
+  "globalBenchmarks": [
+    {
+      "name": "Zoho Creator",
+      "category": "Low-code builder; customizable rental app",
+      "indiaFit": "Available, but requires configuring/building the workflow; not a ready-made landlord notebook.",
+      "price": "Standard USD 8/user/mo; Professional USD 20; Enterprise USD 25, billed annually. [S10]",
+      "source": "[S9, S10]"
+    },
+    {
+      "name": "AppFolio",
+      "category": "Full-suite residential property management",
+      "indiaFit": "The guide positions it for mid/large operators; public page shows a 50-unit minimum on Core. Not a small-landlord India direct rival.",
+      "price": "Starts at USD 1.49/unit/mo; 50-unit minimum and minimum spend apply. [S11]",
+      "source": "[S9, S11]"
+    },
+    {
+      "name": "TenantCloud",
+      "category": "DIY landlords through small/mid property managers",
+      "indiaFit": "Broad rental suite; country/payment, lease and listing workflows are not India-localized in the reviewed evidence.",
+      "price": "Starter USD 15/mo billed annually; USD 18 monthly on current pricing page. [S12]",
+      "source": "[S9, S12]"
+    },
+    {
+      "name": "Buildium",
+      "category": "Residential property managers / associations",
+      "indiaFit": "US-oriented accounting, leasing and resident operations; likely too broad for the stated product niche.",
+      "price": "Essential starts at USD 65/mo on the current page; larger tiers cost more. [S13]",
+      "source": "[S9, S13]"
+    },
+    {
+      "name": "DoorLoop",
+      "category": "Property management suite for growing portfolios",
+      "indiaFit": "Broad international marketing, but reviewed pricing/features are not an India-first small-landlord comparison.",
+      "price": "One: USD 2.50/unit/mo, USD 199 monthly minimum; higher tiers have larger minimums. [S14]",
+      "source": "[S9, S14]"
+    },
+    {
+      "name": "Guesty",
+      "category": "Short-term / vacation rental channel management",
+      "indiaFit": "Different job: booking channels, guests, nightly rates and turnovers, not a long-term tenancy ledger.",
+      "price": "Pricing page says from USD 9/mo plus 1% per reservation; plan terms vary. [S15]",
+      "source": "[S9, S15]"
+    },
+    {
+      "name": "Hemlane",
+      "category": "Long-term rentals plus human repair/placement services",
+      "indiaFit": "US-specific services and lease products make it a reference, not a direct India substitute.",
+      "price": "Free plan; paid plans show USD 2/unit plus USD 28 platform fee and higher service tiers. [S16]",
+      "source": "[S9, S16]"
+    },
+    {
+      "name": "Avail",
+      "category": "DIY US landlords",
+      "indiaFit": "Low-cost/free landlord reference, but reviewed features center US listings, screening and leases.",
+      "price": "Unlimited plan USD 0/unit; Unlimited Plus USD 9/unit/mo. [S17]",
+      "source": "[S9, S17]"
+    },
+    {
+      "name": "RentCheck",
+      "category": "Inspection-focused software",
+      "indiaFit": "Narrow inspection workflow; not a full rent notebook or India-specific competitor.",
+      "price": "Zoho’s article reports Grow from USD 1/unit/mo; the vendor pricing page did not expose readable pricing in this check. [S9]",
+      "source": "[S9]"
+    }
+  ],
+  "positionMap": {
+    "xAxis": "Simple landlord notebook  →  Automation / operating-suite breadth",
+    "yAxis": "Independent landlord  →  PG / multi-unit operator",
+    "notes": "Positions are analyst estimates from public product descriptions, not measured product quality. Coordinates only make the two decision axes easy to compare.",
+    "points": [
+      { "name": "My Kirayedar", "x": 0.18, "y": 0.18, "source": "[P1, P2]" },
+      { "name": "RentalFlo", "x": 0.32, "y": 0.34, "source": "[S1]" },
+      { "name": "Bhadaa", "x": 0.5, "y": 0.3, "source": "[S4]" },
+      { "name": "MyRentMitra", "x": 0.58, "y": 0.52, "source": "[S6, S7]" },
+      { "name": "RoomRental", "x": 0.78, "y": 0.56, "source": "[S8]" },
+      { "name": "TenantsFlo", "x": 0.82, "y": 0.72, "source": "[S5]" },
+      { "name": "RentOK", "x": 0.88, "y": 0.9, "source": "[S2, S3]" }
+    ]
+  },
+  "whiteSpace": [
+    {
+      "title": "Owner-first, without tenant onboarding",
+      "detail": "Several local products add tenant apps, autopay, complaints, KYC or room operations. A simpler owner-only recordbook is a credible niche only if landlords value fewer steps over those conveniences. Test that before claiming a unique advantage. [P1, P2, S1-S8]"
+    },
+    {
+      "title": "A clear month-end record",
+      "detail": "Billing and receipts are prominent on Bhadaa and MyRentMitra. A dependable rent statement with partial payments, balance and a manually shared receipt is a concrete gap in My Kirayedar today. [P1, S4, S6, S7]"
+    },
+    {
+      "title": "Privacy as a product choice",
+      "detail": "Keep tenancy records and agreement storage, but avoid verification language and default identity-document prompts. This aligns with the owner’s stated product scope and reduces unnecessary sensitive data. [P1, P2]"
+    }
+  ],
+  "kano": [
+    {
+      "type": "Basics",
+      "items": "Correct tenant/property data; rent dates and payment history; partial balances; agreement and move-out dates; deposit amount; private documents; export, sign-in and deletion safeguards.",
+      "status": "Mostly present in the current app; confirm end-to-end signed-in mobile behavior before expanding scope. [P1]"
+    },
+    {
+      "type": "Performance",
+      "items": "Fast month close, bill/receipt generation, explicit payment reference, clear outstanding balance, useful reminders and expense summaries.",
+      "status": "Payment history, reminders, expense summaries and CSV are present; PDF bills/receipts and structured payment references are the clearest gaps. [P1]"
+    },
+    {
+      "type": "Delighters",
+      "items": "Manual WhatsApp share, Hindi/regional-language interface, and a simple deposit close-out statement.",
+      "status": "WhatsApp handoff is already manual; language and close-out demand should be tested before building. [P1, S6, S8]"
+    }
+  ],
+  "actionPlan": [
+    {
+      "when": "Now",
+      "action": "Validate the existing signed-in landlord path on a real Android and iPhone build before adding more features.",
+      "measure": "A landlord can add/edit a tenant, record full and partial rent, view a due/overdue state, save an expense, retrieve a private document and export a report.",
+      "source": "[P1]"
+    },
+    {
+      "when": "Next",
+      "action": "Prototype a month bill plus printable/shareable receipt, including partial payments and a visible balance.",
+      "measure": "Five Indian landlords can create and share the right record for one test tenancy without assistance; no payment is processed.",
+      "source": "[S4, S6, S7, S8]"
+    },
+    {
+      "when": "Then",
+      "action": "Add explicit UPI/bank/cash method and transaction reference, then review document labels to keep the product out of KYC.",
+      "measure": "Payment records are easier to reconcile, and no identity verification or automatic charging is introduced.",
+      "source": "[P1, P2]"
+    }
+  ],
+  "validationQuestions": [
+    "What do you need at month-end: a paid/pending list, a receipt, or a rent-plus-utility bill?",
+    "Do you want tenants to use an app, or should only the landlord manage the records?",
+    "Which payment details do you actually record today: UPI reference, bank transfer, cash, cheque?",
+    "Would you choose a simpler owner-only app over autopay, screening, or a tenant portal?",
+    "Would you pay INR 1,079/year for nine tenant places if the app stays private and gives you a good receipt/export?"
+  ],
+  "methodology": [
+    "India-only scope was set by the owner. Direct comparison covers six India-facing tools: RentalFlo, RentOK, Bhadaa, TenantsFlo, MyRentMitra and RoomRental.",
+    "All nine products in Zoho’s 2026 article are included as a separate global reference set; they are not treated as India-direct competitors.",
+    "App features were inspected in the current My Kirayedar source; vendor feature descriptions and plan prices are public marketing-page claims captured on November 5, 2026.",
+    "No competitor products were purchased or hands-on tested. The public evidence does not support broad customer-review sentiment, funding-stage or employee-count conclusions. RentOK’s Google Play listing was the one rating snapshot noted; no review-theme conclusions are drawn.",
+    "Feature-matrix weights (1–5) represent fit to the owner’s stated product scope, not measured interview frequency. “?” means not stated in the sources reviewed, not confirmed missing.",
+    "Pricing is not apples-to-apples: currencies, promos, limits, platform/payment fees and included services differ. Recheck vendor pages before changing My Kirayedar pricing."
+  ],
+  "sources": [
+    { "id": "P1", "name": "My Kirayedar app code inspected", "url": "Project source: tenant form, payments, properties, reminders, expenses and reports; inspected November 5, 2026.", "note": "Current app behavior, not a signed-device test." },
+    { "id": "P2", "name": "Owner-provided product scope and pricing decisions", "url": "Conversation and project memory, reviewed November 5, 2026.", "note": "User-stated India-only market, landlord notebook scope, approved capacity pricing; not proof that store metadata is live." },
+    { "id": "S1", "name": "RentalFlo homepage", "url": "https://rentalflo.com/" },
+    { "id": "S2", "name": "RentOK owner / manager homepage", "url": "https://rentok.com/" },
+    { "id": "S3", "name": "RentOK PG Hostel Flat Manager — Google Play", "url": "https://play.google.com/store/apps/details?hl=en_IN&id=net.eazypg.eazypgmanager" },
+    { "id": "S4", "name": "Bhadaa homepage and pricing", "url": "https://www.bhadaa.in/" },
+    { "id": "S5", "name": "TenantsFlo homepage", "url": "https://tenantsflo.com/" },
+    { "id": "S6", "name": "MyRentMitra homepage", "url": "https://www.myrentmitra.in/" },
+    { "id": "S7", "name": "MyRentMitra pricing", "url": "https://www.myrentmitra.in/pricing" },
+    { "id": "S8", "name": "RoomRental homepage and pricing", "url": "https://roomrental.xyz/" },
+    { "id": "S9", "name": "Zoho Creator Decode — Rental management software: Top 9 platforms for 2026", "url": "https://www.zoho.com/creator/decode/best-rental-management-software", "note": "Zoho-authored article, last updated August 4, 2026; useful list, not independent testing." },
+    { "id": "S10", "name": "Zoho Creator official pricing", "url": "https://www.zoho.com/creator/pricing.html" },
+    { "id": "S11", "name": "AppFolio official pricing", "url": "https://www.appfolio.com/pricing" },
+    { "id": "S12", "name": "TenantCloud official pricing", "url": "https://www.tenantcloud.com/pricing" },
+    { "id": "S13", "name": "Buildium official pricing", "url": "https://www.buildium.com/pricing/" },
+    { "id": "S14", "name": "DoorLoop official pricing", "url": "https://www.doorloop.com/pricing" },
+    { "id": "S15", "name": "Guesty official pricing", "url": "https://www.guesty.com/pricing" },
+    { "id": "S16", "name": "Hemlane official pricing", "url": "https://www.hemlane.com/pricing" },
+    { "id": "S17", "name": "Avail official pricing", "url": "https://www.avail.co/pricing" }
+  ]
+}

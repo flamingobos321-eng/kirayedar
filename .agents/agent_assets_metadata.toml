@@ -1,0 +1,58 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "uoJUS_wth0OFzaAzU7gWx"
+uri = "file://generated-artifacts/store-submission/store-submission-pack.html"
+type = "html"
+title = "My Kirayedar — Store submission pack"
+description = "Copy-ready Apple and Google listing drafts, privacy worksheet, submission checklist and current release blockers."
+logical_id = "29c1cc74-3d9c-4960-b47a-c0fc17406464"
+content_hash = "sha256:a6517a5454b23cbf29b784d54685a5a3cad43400084cbf2eb48c48ddbc8472e6"
+size = 57999
+mtime_ms = 1793202681135
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:45585daf-f117-4bc4-87a6-2474557b862c/29c1cc74-3d9c-4960-b47a-c0fc17406464/bdb2665c-bd3c-4261-b67d-943fffde1274"
+storage_version_token = "1793202698413135"
+content_type = "text/html"
+
+[[outputs]]
+id = "FlkeNfwIHrflD1pQ841OC"
+uri = "file://generated-artifacts/my-kirayedar-store-submission.zip"
+type = "unspecified"
+title = "Store artwork and listing files"
+description = "Apple and Google icons, Google feature graphic, listing metadata and submission checklist. No native binary or store submission included."
+logical_id = "34f5a452-e4f3-49a5-84dd-622140266625"
+content_hash = "sha256:160db4bf830249128b6cbbe6af6091f74a844b75c1bc575b44e6a981647b2d7b"
+size = 134201
+mtime_ms = 1793202681463
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:45585daf-f117-4bc4-87a6-2474557b862c/34f5a452-e4f3-49a5-84dd-622140266625/f13c319f-4e15-4755-b0dd-e3957bc52ae8"
+storage_version_token = "1793202699769930"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "I0-0jnr4ZF15S6rH_0Wjl"
+uri = "file://generated-artifacts/my-kirayedar-india-market-review.pdf"
+type = "pdf"
+title = "My Kirayedar India Market Review (PDF)"
+description = "Nine-page India-focused comparison of My Kirayedar, RentalFlo, RentOK, Bhadaa, TenantsFlo, MyRentMitra, RoomRental and the nine products in Zoho’s 2026 guide, with cited evidence, a feature matrix, pricing context and a focused product roadmap."
+logical_id = "68bc8e46-64b7-41a0-9375-2ee3f07fbcdb"
+content_hash = "sha256:ff3f37ea7dcb7942336748e3dfca4cd2f11989eccfb528d19c306cf675f21e94"
+size = 27271
+mtime_ms = 1793821617344
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:45585daf-f117-4bc4-87a6-2474557b862c/68bc8e46-64b7-41a0-9375-2ee3f07fbcdb/dc153f75-4cee-484f-b311-65e4577c5764"
+storage_version_token = "1793821645221281"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "F2-JQu_roG68tLtFu9fgt"
+uri = "file://generated-artifacts/my-kirayedar-vian-showcase.html"
+type = "html"
+title = "My Kirayedar — VIAN showcase (HTML)"
+description = "Self-contained HTML page for the VIAN website. Logo and screenshots are embedded; no other files needed."
+logical_id = "3a0d3555-9c83-4313-b61e-8f7a0023ac60"
+content_hash = "sha256:320a17dd9a8c90ec617b00efabf915b284186e03e8dcec9de4b224f6deca4ca7"
+size = 153097
+mtime_ms = 1796134251680
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:45585daf-f117-4bc4-87a6-2474557b862c/3a0d3555-9c83-4313-b61e-8f7a0023ac60/1d9e1493-a969-487d-a925-5c28541b069a"
+storage_version_token = "1796134759269369"
+content_type = "text/html"
